@@ -1,51 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Engineering Projects &amp; Experience — reka.ai</title>
-    <meta name="description"
-        content="Battle-tested experience and real-world systems engineered across fintech, operations, and community scale." />
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="src/css/style.css?v=2.1" />
-</head>
-
-<body class="contact-page">
-    <div class="hero-photo">
-        <video autoplay muted loop playsinline preload="auto">
-            <source src="assets/video/hero-compat.mp4" type="video/mp4" />
-        </video>
-    </div>
-
-    <div class="page">
-        <div class="menu-backdrop"></div>
-
-        <!-- Header -->
-        <header class="header">
-            <a href="index.html" class="logo" aria-label="reka.ai">
-                <span>reka<span class="logo-suffix">.ai</span></span>
-            </a>
-
-            <nav id="site-nav" aria-label="Primary">
-                <a href="about.html" class="nav-link">About</a>
-                <a href="contact.html" class="nav-link">Contact</a>
-                <a href="experience.html" class="nav-link">Experience</a>
-                <a href="princing.html" class="nav-link">Pricing</a>
-            </nav>
-
-            <button type="button" class="burger" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
-                <span class="burger-bar"></span>
-                <span class="burger-bar"></span>
-                <span class="burger-bar"></span>
-            </button>
-        </header>
-
+<?php
+$pageTitle = 'Engineering Projects & Experience — reka.ai';
+$pageDescription = 'Battle-tested experience and real-world systems engineered across fintech, operations, and community scale.';
+require __DIR__ . '/includes/header.php';
+?>
         <main>
             <section class="section" id="experience">
                 <div class="container">
                     <div class="back-home-row">
-                        <a href="index.html" class="back-home-btn">
+                        <a href="index.php" class="back-home-btn">
                             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M15 10H5" />
@@ -119,41 +81,4 @@
                 </div>
             </section>
         </main>
-
-        <footer class="site-footer">
-            <div class="footer-inner">
-                <div class="footer-left">
-                    <a href="index.html" class="logo" aria-label="reka.ai">
-                        <span>reka<span class="logo-suffix">.ai</span></span>
-                    </a>
-                    <span class="footer-tagline">© 2026 reka.ai. All rights reserved.</span>
-                </div>
-
-                <nav class="footer-links" aria-label="Footer Navigation">
-                    <div class="footer-col">
-                        <h4 class="footer-col-title">Company</h4>
-                        <ul class="footer-list">
-                            <li><a href="about.html" class="footer-link">About</a></li>
-                            <li><a href="experience.html" class="footer-link">Experience</a></li>
-                            <li><a href="princing.html" class="footer-link">Services</a></li>
-                            <li><a href="contact.html" class="footer-link">Contact</a></li>
-                        </ul>
-                    </div>
-
-                    <div class="footer-col">
-                        <h4 class="footer-col-title">Reference</h4>
-                        <ul class="footer-list">
-                            <li><a href="https://x.ai/company" target="_blank" rel="noopener noreferrer"
-                                    class="footer-link">x.ai</a>
-                            </li>
-                        </ul>
-                    </div>
-                </nav>
-            </div>
-        </footer>
-    </div>
-
-    <script src="src/js/main.js" defer></script>
-</body>
-
-</html>
+<?php require __DIR__ . '/includes/footer.php'; ?>

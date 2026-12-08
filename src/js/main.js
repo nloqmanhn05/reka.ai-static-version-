@@ -83,10 +83,34 @@
         return;
       }
 
-      contactForm.reset();
-      formInputs.forEach(function (input) { validateField(input); });
-      formStatus.textContent = "Thank you! Your message has been received. We'll reply within 1 business day.";
-      formStatus.classList.add('is-visible');
+      var submitBtn = contactForm.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+      formStatus.classList.remove('is-visible');
+
+      fetch(contactForm.getAttribute('action') || 'submit-contact.php', {
+        method: 'POST',
+        body: new FormData(contactForm)
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok && data.ok, message: data.message };
+          });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            contactForm.reset();
+            formInputs.forEach(function (input) { validateField(input); });
+          }
+          formStatus.textContent = result.message || "Thank you! Your message has been received. We'll reply within 1 business day.";
+          formStatus.classList.add('is-visible');
+        })
+        .catch(function () {
+          formStatus.textContent = 'Could not reach the server. Please try again.';
+          formStatus.classList.add('is-visible');
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
     });
   }
 })();
