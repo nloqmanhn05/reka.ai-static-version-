@@ -551,7 +551,7 @@
       var deliveryEl = summaryEl.querySelector('[data-summary-delivery]');
       var descEl = summaryEl.querySelector('[data-summary-desc]');
       var listEl = summaryEl.querySelector('[data-summary-features]');
-      var submitAmountEl = paymentForm.querySelector('[data-submit-amount]');
+      var submitLabelEl = paymentForm.querySelector('[data-submit-label]');
 
       if (nameEl) nameEl.textContent = pkg.name;
       if (priceEl) priceEl.textContent = pkg.price;
@@ -562,7 +562,9 @@
       }
       if (deliveryEl) deliveryEl.textContent = pkg.delivery || '';
       if (descEl) descEl.textContent = pkg.description;
-      if (submitAmountEl) submitAmountEl.textContent = pkg.price;
+      if (submitLabelEl) {
+        submitLabelEl.textContent = pkg.buyable ? 'Place order · ' + pkg.price : 'Book call';
+      }
       if (listEl && Array.isArray(pkg.features)) {
         listEl.textContent = '';
         pkg.features.forEach(function (feat) {

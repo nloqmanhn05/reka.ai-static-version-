@@ -88,7 +88,7 @@ return [
             'popular'       => false,
             'buyable'       => false,
             'cta_label'     => 'Book a call',
-            'cta_href'      => 'index.php#contact',
+            'cta_href'      => 'payment.php?package=custom',
         ],
     ],
 

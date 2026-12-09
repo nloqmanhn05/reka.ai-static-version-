@@ -20,6 +20,21 @@ require __DIR__ . '/includes/header.php';
                     <div class="team-table-wrap card">
                         <table class="team-table">
                             <tbody>
+                                <tr class="project-featured-row">
+                                    <td colspan="3">
+                                        <a href="https://nloqmanhn05.github.io/zoey/" class="project-card"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <div class="project-thumb project-thumb-wide">
+                                                <video src="assets/projects/zoey.mp4" autoplay loop muted playsinline
+                                                    preload="metadata"></video>
+                                                <div class="project-overlay">
+                                                    <div class="project-title">Zoey AI</div>
+                                                    <div class="project-desc">Your Elective Advisor Chatbot</div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </td>
+                                </tr>
                                 <tr>
                                     <td>
                                         <a href="https://yesorno1.vercel.app/" class="project-card" target="_blank"

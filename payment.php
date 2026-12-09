@@ -142,7 +142,7 @@ require __DIR__ . '/includes/header.php';
 
               <div class="form-submit-row payment-submit-row">
                 <button type="submit" class="btn btn-solid payment-submit-btn">
-                  <span>Place order · <span data-submit-amount><?= pe($selectedPackage['price']) ?></span></span>
+                  <span data-submit-label><?= $isSelectedBuyable ? 'Place order · ' . pe($selectedPackage['price']) : 'Book call' ?></span>
                 </button>
               </div>
               <p class="payment-fine-print">Placing an order sends us your request. You can still change details
