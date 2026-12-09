@@ -35,7 +35,7 @@ $logoHref = $isHome ? '#top' : 'index.php';
     </footer>
   </div>
 
-  <script src="src/js/main.js" defer></script>
+  <script src="src/js/main.js?v=2.4" defer></script>
 </body>
 
 </html>

@@ -149,3 +149,14 @@ Single IIFE (`92` lines) running on all pages.
    - Only activates when `#contact-form` and `#form-status` exist (on [index.html](index.html)).
    - Validates `required` fields and email format (`/^[^\s@]+@[^\s@]+\.[^\s@]+$/`) on `blur`, `input`/`change` (if already invalid), and `submit`.
    - Toggles `.has-error`, `aria-invalid`, and `.field-msg` text; focuses the first error on failed submit; resets the form and displays the confirmation banner in `#form-status` on valid submit.
+
+---
+
+## 8. Home Page Animations (`body.home`)
+All animation code is scoped to `body.home` (set via `$bodyClass = 'home'` in `index.php`), so other pages are unaffected. Plain CSS and JS, no library. `prefers-reduced-motion` is intentionally not handled.
+
+- **Hero load-in:** `.headline-line`, `.lede` and `.stat` use the `home-rise` keyframes with staggered `animation-delay` (end of `style.css`).
+- **Scroll reveal:** Elements with the `.reveal` class start hidden (only when `<html class="js">`, added by an inline script in `includes/header.php`) and get `.is-visible` from an `IntersectionObserver` in `main.js`. Stagger uses `--reveal-delay`.
+- **Hover/focus:** Button lift, card and column brightening (inside `@media (hover: hover)`), and input focus glow.
+- **Header and menu:** Smooth `body.scrolled` header color change, burger-to-X transition, backdrop fade, and a slide-in for the mobile menu.
+- **Cache busting:** `style.css?v=2.2` in `header.php`.

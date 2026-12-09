@@ -2,118 +2,86 @@
 $pageTitle = 'Pricing & Services — reka.ai';
 $pageDescription = 'Pricing and services for custom autonomous AI agent systems by reka.ai.';
 $pricingNavLabel = 'Services';
+
+$catalog = require __DIR__ . '/includes/packages.php';
+$packages = $catalog['packages'];
+$terms = $catalog['terms'];
+$monthlyFeeNote = $catalog['monthly_fee_note'];
+
+function pe(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
+
 require __DIR__ . '/includes/header.php';
 ?>
         <main>
             <section class="section" id="services">
                 <div class="container">
-                    <div class="back-home-row">
-                        <a href="index.php" class="back-home-btn">
-                            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"
-                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M15 10H5" />
-                                <path d="M10 15l-5-5 5-5" />
-                            </svg>
-                            <span>Back home</span>
-                        </a>
-                    </div>
+                    <?php $breadcrumbs = [['label' => 'Services']]; require __DIR__ . '/includes/breadcrumb.php'; ?>
 
                     <div class="section-header">
                         <h3 class="section-eyebrow">Pricing and Services</h3>
-                        <h2 class="section-title">Autonomous workflows tailored for <em>operational scale</em></h2>
-                        <p class="section-lede">Turn your most time-consuming manual processes into reliable 24/7
-                            background agents.</p>
+                        <h2 class="section-title">AI agents that handle the repetitive work, <em>so your team doesn't</em></h2>
+                        <p class="section-lede">Pick a plan, or tell us what you need. Prices are in RM and built for
+                            Malaysian SMEs.</p>
                     </div>
 
                     <div class="services-table-wrap card">
                         <table class="services-table">
                             <thead>
                                 <tr>
-                                    <th>
-                                        <h4>Starter</h4>
-                                        <div class="plan-price">RM 800 <span>/ project</span></div>
-                                    </th>
-                                    <th>
-                                        <h4>Plus</h4>
-                                        <div class="plan-price">RM 1,500 <span>/ one-time</span></div>
-                                    </th>
-                                    <th>
-                                        <h4>Premium</h4>
-                                        <div class="plan-price">RM 4,500 <span>+ RM 600/mo</span></div>
-                                    </th>
-                                    <th>
-                                        <h4>Custom</h4>
-                                        <div class="plan-price">From RM 9,500 <span>+ RM 1,200/mo</span></div>
-                                    </th>
+                                    <?php foreach ($packages as $pkg): ?>
+                                        <th<?= $pkg['popular'] ? ' class="is-popular"' : '' ?>>
+                                            <div class="plan-title-row">
+                                                <h4><?= pe($pkg['name']) ?></h4>
+                                                <?php if ($pkg['popular']): ?>
+                                                    <span class="plan-badge">Most popular</span>
+                                                <?php endif; ?>
+                                            </div>
+                                            <p class="plan-best"><?= pe($pkg['best_for']) ?></p>
+                                            <div class="plan-price"><?= pe($pkg['price']) ?> <span><?= pe($pkg['billing']) ?></span></div>
+                                            <div class="plan-monthly"><?= $pkg['monthly'] !== '' ? pe($pkg['monthly']) : '' ?></div>
+                                        </th>
+                                    <?php endforeach; ?>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr class="table-row-desc">
-                                    <td>
-                                        <p>Fast, on-demand custom scripts, bug fixes, landing pages, or small feature
-                                            builds tailored to your request.</p>
-                                    </td>
-                                    <td>
-                                        <p>A production-ready AI agent for Customer Support (24/7 WhatsApp/Web), Invoice
-                                            &amp; Document Extraction, or Sales Follow-up.</p>
-                                    </td>
-                                    <td>
-                                        <p>A ready-to-deploy AI solution designed to automate everyday business tasks,
-                                            answer company-specific questions and improve operational efficiency.</p>
-                                    </td>
-                                    <td>
-                                        <p>Multi-agent workflows custom-engineered around your proprietary rules,
-                                            internal databases, and APIs.</p>
-                                    </td>
+                                    <?php foreach ($packages as $pkg): ?>
+                                        <td<?= $pkg['popular'] ? ' class="is-popular"' : '' ?>>
+                                            <p><?= pe($pkg['description']) ?></p>
+                                        </td>
+                                    <?php endforeach; ?>
+                                </tr>
+                                <tr class="table-row-delivery">
+                                    <?php foreach ($packages as $pkg): ?>
+                                        <td<?= $pkg['popular'] ? ' class="is-popular"' : '' ?>>
+                                            <div class="plan-delivery">
+                                                <i class="bi bi-clock" aria-hidden="true"></i>
+                                                <span>Delivery: <?= pe($pkg['delivery']) ?></span>
+                                            </div>
+                                        </td>
+                                    <?php endforeach; ?>
                                 </tr>
                                 <tr>
-                                    <td>
-                                        <ul class="plan-list">
-                                            <li>Custom web pages, scripts &amp; automation helpers</li>
-                                            <li>API integrations, form handlers &amp; UI fixes</li>
-                                            <li>Clean, documented source code delivered fast</li>
-                                            <li>Direct 1-on-1 revision until it works as needed</li>
-                                        </ul>
-                                    </td>
-                                    <td>
-                                        <ul class="plan-list">
-                                            <li>1 dedicated agent (Support, Invoice, or Sales)</li>
-                                            <li>Claude, Gemini &amp; GPT routing per task</li>
-                                            <li>WhatsApp, Email, CRM, or Sheet integration</li>
-                                            <li>Monthly tuning, monitoring &amp; performance report</li>
-                                        </ul>
-                                    </td>
-                                    <td>
-                                        <ul class="plan-list">
-                                            <li>AI trained on selected company documents and SOPs.</li>
-                                            <li>One personalized AI agent for a specific business function.</li>
-                                            <li>Automate up to 2 selected business workflows.</li>
-                                            <li>Connect one platform such as WhatsApp, CRM or internal database.</li>
-                                        </ul>
-                                    </td>
-                                    <td>
-                                        <ul class="plan-list">
-                                            <li>Multi-step autonomous agent orchestration</li>
-                                            <li>Custom ERP, SQL &amp; internal API tool calls</li>
-                                            <li>Connect company documents, SOPs, databases and internal knowledge for
-                                                accurate, context-aware responses.</li>
-                                            <li>Personalized AI Memory</li>
-                                        </ul>
-                                    </td>
+                                    <?php foreach ($packages as $pkg): ?>
+                                        <td<?= $pkg['popular'] ? ' class="is-popular"' : '' ?>>
+                                            <ul class="plan-list">
+                                                <?php foreach ($pkg['features'] as $feature): ?>
+                                                    <li><?= pe($feature) ?></li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </td>
+                                    <?php endforeach; ?>
                                 </tr>
                                 <tr class="table-row-action">
-                                    <td>
-                                        <a href="contact.php" class="btn btn-ghost"><span>Get Starter</span></a>
-                                    </td>
-                                    <td>
-                                        <a href="contact.php" class="btn btn-ghost"><span>Get Plus</span></a>
-                                    </td>
-                                    <td>
-                                        <a href="contact.php" class="btn btn-ghost"><span>Get Premium</span></a>
-                                    </td>
-                                    <td>
-                                        <a href="contact.php" class="btn btn-ghost"><span>Get Custom</span></a>
-                                    </td>
+                                    <?php foreach ($packages as $pkg): ?>
+                                        <td<?= $pkg['popular'] ? ' class="is-popular"' : '' ?>>
+                                            <a href="<?= pe($pkg['cta_href']) ?>"
+                                                class="btn <?= $pkg['popular'] ? 'btn-solid' : 'btn-ghost' ?>"><span><?= pe($pkg['cta_label']) ?></span></a>
+                                        </td>
+                                    <?php endforeach; ?>
                                 </tr>
                             </tbody>
                         </table>
@@ -122,8 +90,22 @@ require __DIR__ . '/includes/header.php';
                     <div class="guarantee-strip">
                         <a href="assets/pdf/pricing.pdf" download="reka-ai-pricing.pdf"
                             class="btn btn-solid guarantee-download-btn">
-                            <span>Download Catalog</span>
+                            <span>Download full price list (PDF)</span>
                         </a>
+                    </div>
+
+                    <p class="plan-footnote"><?= pe($monthlyFeeNote) ?></p>
+
+                    <div class="terms-strip" aria-label="Terms at a glance">
+                        <?php foreach ($terms as $term): ?>
+                            <div class="terms-item">
+                                <i class="bi <?= pe($term['icon']) ?>" aria-hidden="true"></i>
+                                <div>
+                                    <div class="terms-label"><?= pe($term['label']) ?></div>
+                                    <p class="terms-text"><?= pe($term['text']) ?></p>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </section>

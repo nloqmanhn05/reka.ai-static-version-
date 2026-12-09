@@ -6,16 +6,7 @@ require __DIR__ . '/includes/header.php';
     <main>
       <section class="section contact-team-section" id="about">
         <div class="container">
-          <div class="back-home-row">
-            <a href="index.php" class="back-home-btn">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 10H5" />
-                <path d="M10 15l-5-5 5-5" />
-              </svg>
-              <span>Back home</span>
-            </a>
-          </div>
+          <?php $breadcrumbs = [['label' => 'About']]; require __DIR__ . '/includes/breadcrumb.php'; ?>
 
           <div class="section-header">
             <h3 class="section-eyebrow">About Us</h3>

@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'reka.ai Customize Your Agents for Your Business';
 $pageDescription = 'reka.ai builds custom autonomous AI agents for Malaysian SMEs. Model-agnostic infrastructure with Claude, Gemini, and GPT.';
-$bodyClass = '';
+$bodyClass = 'home';
 $isHome = true;
 $extraHead = <<<'HTML'
   <meta property="og:title" content="reka.ai Customize Your Agents for Your Business" />
@@ -18,12 +18,12 @@ require __DIR__ . '/includes/header.php';
       <section class="hero" id="top">
         <div class="hero-copy">
           <h1 class="hero-h1">
-            <span class="headline-line"><em>AI agents</em> that helps</span>
-            <span class="headline-line">your business <em>escalate</em></span>
+            <span class="headline-line"><em>AI agents</em> that help</span>
+            <span class="headline-line">your business <span class="word-rotator" data-words="escalate,automate,elevate,operate"><em>escalate</em></span></span>
           </h1>
 
           <p class="lede">
-            We design, build, and manage custom AI agents for Malaysian SMEs. We use the best model liek Claude,
+            We design, build, and manage custom AI agents for Malaysian SMEs. We use the best models like Claude,
             Gemini, and
             GPT, so you get the right engine for each task and never get locked into one vendor.
           </p>
@@ -31,42 +31,17 @@ require __DIR__ . '/includes/header.php';
 
         <div class="stats">
           <div class="stat">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="pillGrad1" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.38" />
-                  <stop offset="100%" stop-color="#3a3a3a" stop-opacity="0.62" />
-                </linearGradient>
-                <linearGradient id="pillGrad2" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#3a3a3a" stop-opacity="0.38" />
-                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0.62" />
-                </linearGradient>
-              </defs>
-              <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pillGrad1)" />
-              <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pillGrad2)" />
-              <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a" />
-            </svg>
+            <i class="bi bi-cpu stat-icon" aria-hidden="true"></i>
             <span>Multi-Model AI Orchestration</span>
           </div>
 
           <div class="stat">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff" />
-              <path d="M12 7.1v7.4" stroke="#111111" stroke-width="1.85" stroke-linecap="round" />
-              <path d="M8.15 12.35L12 16.2l3.85-3.85" stroke="#111111" stroke-width="1.85" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
+            <i class="bi bi-arrow-down-square-fill stat-icon" aria-hidden="true"></i>
             <span>Measurable Reduction in Manual Ops</span>
           </div>
 
           <div class="stat">
-            <svg class="stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+            <i class="bi bi-people stat-icon" aria-hidden="true"></i>
             <span>Engineered for Local Malaysian Operators</span>
           </div>
         </div>
@@ -82,7 +57,7 @@ require __DIR__ . '/includes/header.php';
         </div>
 
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <h3 class="section-eyebrow">Our Core</h3>
             <h2 class="section-title">We <em>Believe</em></h2>
             <p class="section-lede">
@@ -94,7 +69,7 @@ require __DIR__ . '/includes/header.php';
           <div class="beliefs-table-card card">
             <div class="beliefs-table-grid">
               <!-- 01 -->
-              <div class="belief-col">
+              <div class="belief-col reveal">
                 <div class="belief-num">01</div>
                 <h3 class="belief-title">Build <em>digital literacy</em></h3>
                 <p class="belief-desc">
@@ -104,7 +79,7 @@ require __DIR__ . '/includes/header.php';
               </div>
 
               <!-- 02 -->
-              <div class="belief-col">
+              <div class="belief-col reveal">
                 <div class="belief-num">02</div>
                 <h3 class="belief-title">Free people to <em>focus on what matters</em></h3>
                 <p class="belief-desc">
@@ -115,7 +90,7 @@ require __DIR__ . '/includes/header.php';
               </div>
 
               <!-- 03 -->
-              <div class="belief-col">
+              <div class="belief-col reveal">
                 <div class="belief-num">03</div>
                 <h3 class="belief-title">Make AI <em>accessible to all</em></h3>
                 <p class="belief-desc">
@@ -126,7 +101,7 @@ require __DIR__ . '/includes/header.php';
             </div>
           </div>
 
-          <div class="beliefs-footer">
+          <div class="beliefs-footer reveal">
             <span class="beliefs-tagline">AI that works for everyone.</span>
           </div>
         </div>
@@ -135,13 +110,13 @@ require __DIR__ . '/includes/header.php';
       <!-- Section 5: Contact (§5) -->
       <section class="section" id="contact">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header reveal">
             <h2 class="section-title">Let's find your <em>first agent</em>.</h2>
             <p class="section-lede">Tell us what slows your business down. We'll reply within 1 business day.</p>
           </div>
 
           <div class="contact-wrap">
-            <form id="contact-form" class="contact-form" action="submit-contact.php" method="post" novalidate>
+            <form id="contact-form" class="contact-form reveal" action="submit-contact.php" method="post" novalidate>
               <div class="form-row">
                 <div class="form-group">
                   <label for="contact-name">Contact Person *</label>
@@ -169,15 +144,36 @@ require __DIR__ . '/includes/header.php';
               </div>
 
               <div class="form-group">
-                <label for="contact-message">Which plan are you interested in? *</label>
-                <select id="contact-message" name="message" class="form-select" required
-                  aria-describedby="contact-message-msg">
-                  <option value="" disabled selected>Select a plan...</option>
-                  <option value="Custom Coding">Custom Coding</option>
-                  <option value="SME Plan Agents">SME Plan Agents</option>
-                  <option value="Starter AI Agent System">Starter AI Agent System</option>
-                  <option value="Custom Agent System">Custom Agent System</option>
-                </select>
+                <label for="contact-message-trigger">Which plan are you interested in? *</label>
+                <div class="select-picker" data-select-picker>
+                  <input type="hidden" id="contact-message" name="message" class="form-input" required
+                    aria-describedby="contact-message-msg" />
+                  <button type="button" id="contact-message-trigger" class="select-picker-trigger" data-empty="true"
+                    aria-haspopup="listbox" aria-expanded="false" aria-controls="contact-message-popover"
+                    aria-describedby="contact-message-msg">
+                    <span class="select-picker-label">Select a plan...</span>
+                    <i class="bi bi-chevron-down picker-icon" aria-hidden="true"></i>
+                  </button>
+                  <div id="contact-message-popover" class="select-popover" role="listbox" aria-label="Select a plan"
+                    hidden>
+                    <button type="button" class="select-option" role="option" data-value="Custom Coding">
+                      <span>Custom Coding</span>
+                      <i class="bi bi-check2 select-option-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="SME Plan Agents">
+                      <span>SME Plan Agents</span>
+                      <i class="bi bi-check2 select-option-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Starter AI Agent System">
+                      <span>Starter AI Agent System</span>
+                      <i class="bi bi-check2 select-option-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="select-option" role="option" data-value="Custom Agent System">
+                      <span>Custom Agent System</span>
+                      <i class="bi bi-check2 select-option-check" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
                 <span id="contact-message-msg" class="field-msg"
                   data-support="Choose the plan that best fits your needs" data-error="Please select a plan">Choose the
                   plan that best fits your needs</span>
@@ -185,16 +181,43 @@ require __DIR__ . '/includes/header.php';
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-date">Meeting Date *</label>
-                  <input type="date" id="contact-date" name="meeting_date" class="form-input" required
-                    aria-describedby="contact-date-msg" />
+                  <label for="contact-date-trigger">Meeting Date *</label>
+                  <div class="date-picker" data-date-picker>
+                    <input type="hidden" id="contact-date" name="meeting_date" class="form-input" required
+                      aria-describedby="contact-date-msg" />
+                    <button type="button" id="contact-date-trigger" class="date-picker-trigger" data-empty="true"
+                      aria-haspopup="dialog" aria-expanded="false" aria-controls="contact-date-popover"
+                      aria-describedby="contact-date-msg">
+                      <span class="date-picker-label">Select date</span>
+                      <i class="bi bi-chevron-down picker-icon" aria-hidden="true"></i>
+                    </button>
+                    <div id="contact-date-popover" class="date-popover" role="dialog" aria-label="Choose meeting date"
+                      hidden>
+                      <div class="calendar-header">
+                        <button type="button" class="calendar-nav-btn" data-cal-prev aria-label="Previous month">
+                          <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="calendar-caption-dropdowns">
+                          <select class="calendar-select" data-cal-month aria-label="Month"></select>
+                          <select class="calendar-select" data-cal-year aria-label="Year"></select>
+                        </div>
+                        <button type="button" class="calendar-nav-btn" data-cal-next aria-label="Next month">
+                          <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
+                      </div>
+                      <div class="calendar-weekdays" aria-hidden="true">
+                        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                      </div>
+                      <div class="calendar-grid" data-cal-grid></div>
+                    </div>
+                  </div>
                   <span id="contact-date-msg" class="field-msg" data-support="Pick a date for our discovery call"
                     data-error="Please select a meeting date">Pick a date for our discovery call</span>
                 </div>
                 <div class="form-group">
                   <label for="contact-time">Meeting Time *</label>
-                  <input type="time" id="contact-time" name="meeting_time" class="form-input" required
-                    aria-describedby="contact-time-msg" />
+                  <input type="time" id="contact-time" name="meeting_time" step="1" value="10:30:00"
+                    class="form-input form-input-time" required aria-describedby="contact-time-msg" />
                   <span id="contact-time-msg" class="field-msg" data-support="Preferred time (MYT / GMT+8)"
                     data-error="Please select a meeting time">Preferred time (MYT / GMT+8)</span>
                 </div>
@@ -205,11 +228,10 @@ require __DIR__ . '/includes/header.php';
                   <span>Submit</span>
                 </button>
               </div>
-
-              <div id="form-status" class="form-status" role="status"></div>
             </form>
           </div>
         </div>
       </section>
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
     </main>
 <?php require __DIR__ . '/includes/footer.php'; ?>
